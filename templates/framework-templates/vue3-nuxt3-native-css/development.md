@@ -2,67 +2,67 @@
 inclusion: manual
 ---
 
-# Vue 3 + Nuxt 3 開發準則（原生 CSS 變數系統）
+# Vue 3 + Nuxt 3 Development Guidelines (Native CSS Variables System)
 
-## 🚨 開發前必讀
+## 🚨 Must Read Before Development
 
-### UI 組件開發流程
-開發任何 UI 組件時，**必須**按照以下順序檢查：
+### UI Component Development Process
+When developing any UI component, **must** check in the following order:
 
-1. **專案現有組件** - 檢查 `components/` 目錄
-2. **Vant 組件庫** - 檢查移動端組件
-3. **建立新組件** - 只有前兩者都無法滿足時才建立
+1. **Existing Project Components** - Check `components/` directory
+2. **Vant Component Library** - Check mobile components
+3. **Create New Component** - Only when the first two cannot meet requirements
 
 ---
 
-## 核心開發原則
+## Core Development Principles
 
-### DRY 原則 (Don't Repeat Yourself)
-避免重複程式碼，提高可維護性：
+### DRY Principle (Don't Repeat Yourself)
+Avoid duplicate code and improve maintainability:
 
-**組件重用策略**
-- 抽取共用邏輯到 `composables/` 
-- 建立可重用的 UI 組件放在 `components/UI/`
-- 使用 props 和 slots 提高組件靈活性
+**Component Reuse Strategy**
+- Extract shared logic to `composables/`
+- Create reusable UI components in `components/UI/`
+- Use props and slots to improve component flexibility
 
-**樣式重用**
-- **使用原生 CSS 和 CSS 變數系統** (`assets/styles/theme.css`)
-- 統一使用 CSS 變數進行主題化設計
-- 避免重複的樣式定義
-- **禁止**在組件中硬編碼顏色值
+**Style Reuse**
+- **Use native CSS and CSS variables system** (`assets/styles/theme.css`)
+- Consistently use CSS variables for theming design
+- Avoid duplicate style definitions
+- **Prohibit** hardcoding color values in components
 
-### KISS 原則 (Keep It Simple, Stupid)
-保持程式碼簡單直觀，避免過度設計
+### KISS Principle (Keep It Simple, Stupid)
+Keep code simple and intuitive, avoid over-design
 
-## Vue 3 + Nuxt 3 特定規範
+## Vue 3 + Nuxt 3 Specific Guidelines
 
-### 組合式 API 優先
-- 優先使用組合式 API
-- 邏輯分組使用 composables
-- 響應式資料使用 `ref` 或 `reactive`
-- 計算屬性使用 `computed`
+### Composition API Priority
+- Prioritize Composition API
+- Group logic using composables
+- Use `ref` or `reactive` for reactive data
+- Use `computed` for computed properties
 
-### Nuxt 3 目錄結構
-- `components/` - Vue 組件，自動導入
-- `composables/` - 組合式函數，自動導入
-- `pages/` - 路由頁面，基於檔案系統
-- `stores/` - Pinia 狀態管理
-- `plugins/` - Nuxt 插件
-- `middleware/` - 路由中間件
+### Nuxt 3 Directory Structure
+- `components/` - Vue components, auto-imported
+- `composables/` - Composable functions, auto-imported
+- `pages/` - Route pages, file-system based
+- `stores/` - Pinia state management
+- `plugins/` - Nuxt plugins
+- `middleware/` - Route middleware
 
-### TypeScript 嚴格模式
-- 避免使用 `any` 類型，優先使用具體類型或 `unknown`
-- 所有函數都要明確定義返回類型
-- Props 介面必須完整定義，包含可選屬性標記
+### TypeScript Strict Mode
+- Avoid using `any` type, prioritize specific types or `unknown`
+- All functions must explicitly define return types
+- Props interfaces must be completely defined, including optional property markers
 
-### 原生 CSS 變數系統
+### Native CSS Variables System
 
-**專案使用自定義 CSS 變數系統實現主題切換：**
+**Project uses custom CSS variables system for theme switching:**
 
 ```css
 /* assets/styles/theme.css */
 :root {
-  /* 基礎色彩變數 */
+  /* Base color variables */
   --dark-bg: #121212;
   --dark-text: #e0e0e0;
   --dark-surface: #1e1e1e;
@@ -72,7 +72,7 @@ inclusion: manual
   --light-surface: #ffffff;
   --light-border: #e5e7eb;
   
-  /* 全域變數 - 預設暗色主題 */
+  /* Global variables - default dark theme */
   --bg-color: var(--dark-bg);
   --text-color: var(--dark-text);
   --surface-color: var(--dark-surface);
@@ -80,7 +80,7 @@ inclusion: manual
   --input-bg: rgba(255, 255, 255, 0.05);
   --hover-bg: rgba(255, 255, 255, 0.05);
   
-  /* 功能色彩 */
+  /* Functional colors */
   --primary-color: #3b82f6;
   --primary-dark: #2563eb;
   --success-color: #10b981;
@@ -89,7 +89,7 @@ inclusion: manual
 }
 
 [data-theme="light"] {
-  /* 亮色主題覆寫 */
+  /* Light theme overrides */
   --bg-color: var(--light-bg);
   --text-color: var(--light-text);
   --surface-color: var(--light-surface);
@@ -99,7 +99,7 @@ inclusion: manual
 }
 ```
 
-**在組件中使用：**
+**Usage in components:**
 ```vue
 <template>
   <div class="custom-card">
@@ -134,9 +134,9 @@ inclusion: manual
 </style>
 ```
 
-### UI 組件庫 (Vant)
+### UI Component Library (Vant)
 
-**Vant 移動端組件使用：**
+**Vant mobile component usage:**
 ```vue
 <template>
   <van-button type="primary" @click="handleSubmit">
@@ -155,10 +155,10 @@ import { Button as VanButton, Field as VanField } from 'vant';
 </script>
 ```
 
-### 國際化 (Vue i18n)
-- **禁止**在組件中直接寫入顯示文字
-- 所有使用者可見的文字都必須使用 i18n
-- 語言檔案位於 `locales/` 目錄
+### Internationalization (Vue i18n)
+- **Prohibit** writing display text directly in components
+- All user-visible text must use i18n
+- Language files located in `locales/` directory
 
 ```vue
 <template>
@@ -171,10 +171,10 @@ const { t } = useI18n();
 </script>
 ```
 
-### 狀態管理 (Pinia)
-- 使用 Pinia 進行狀態管理
-- Store 檔案位於 `stores/` 目錄
-- 使用組合式 API 風格
+### State Management (Pinia)
+- Use Pinia for state management
+- Store files located in `stores/` directory
+- Use Composition API style
 
 ```typescript
 export const useFeatureStore = defineStore('feature', () => {
@@ -183,7 +183,7 @@ export const useFeatureStore = defineStore('feature', () => {
   
   async function fetchItems() {
     loading.value = true;
-    // API 呼叫
+    // API call
     loading.value = false;
   }
   
@@ -191,31 +191,31 @@ export const useFeatureStore = defineStore('feature', () => {
 });
 ```
 
-### 測試框架 (Vitest)
-- 使用 Vitest 作為測試框架
-- 使用 `@vue/test-utils` 測試 Vue 組件
-- 測試檔案位置：
+### Testing Framework (Vitest)
+- Use Vitest as testing framework
+- Use `@vue/test-utils` for Vue component testing
+- Test file locations:
   - Composables: `composables/__tests__/[name].test.ts`
   - Components: `components/[Category]/__tests__/[Name].test.ts`
   - Stores: `stores/__tests__/[name].test.ts`
 
-## 開發檢查清單
+## Development Checklist
 
-### 新功能開發
-- [ ] 遵循 DRY 原則（避免重複程式碼）
-- [ ] 遵循 KISS 原則（保持簡單直觀）
-- [ ] 使用 CSS 變數（禁止硬編碼顏色）
-- [ ] 所有文字使用 i18n（`t()` 函數）
-- [ ] TypeScript 類型定義完整
-- [ ] 組件使用組合式 API
-- [ ] 響應式設計（Media Queries）
-- [ ] 函數職責單一，長度 < 50 行
-- [ ] 避免過深巢狀（< 3 層）
+### New Feature Development
+- [ ] Follow DRY principle (avoid duplicate code)
+- [ ] Follow KISS principle (keep simple and intuitive)
+- [ ] Use CSS variables (prohibit hardcoded colors)
+- [ ] All text uses i18n (`t()` function)
+- [ ] Complete TypeScript type definitions
+- [ ] Components use Composition API
+- [ ] Responsive design (Media Queries)
+- [ ] Single responsibility functions, length < 50 lines
+- [ ] Avoid deep nesting (< 3 levels)
 
-### UI 組件開發
-- [ ] 優先檢查專案現有組件
-- [ ] 檢查 Vant 組件庫
-- [ ] 使用 CSS 變數確保主題一致性
-- [ ] 支援 dark/light 主題切換
-- [ ] 組件 props < 10 個
-- [ ] 可訪問性（a11y）考量
+### UI Component Development
+- [ ] Check existing project components first
+- [ ] Check Vant component library
+- [ ] Use CSS variables for theme consistency
+- [ ] Support dark/light theme switching
+- [ ] Component props < 10
+- [ ] Accessibility (a11y) considerations

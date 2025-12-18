@@ -1,124 +1,124 @@
-# 開發準則
+# Development Guidelines
 
-> ⚠️ **重要：這是空白模板，需要你填入具體內容**
+> ⚠️ **Important: This is a blank template that requires you to fill in specific content**
 > 
-> 這個文件是 AI 助手的重要參考依據，請務必填入你的專案具體規範。
-> 空白的章節會導致 AI 無法提供準確的開發建議。
+> This file is an important reference for AI assistants. Please fill in your project-specific specifications.
+> Blank sections will prevent AI from providing accurate development suggestions.
 > 
-> 🎯 **最低要求：** 請至少填入「技術棧」和「專案結構」章節
-> 📖 **參考範例：** 查看 `templates/framework-templates/` 中的完整範例
+> 🎯 **Minimum Requirements:** Please fill in at least the "Tech Stack" and "Project Structure" sections
+> 📖 **Reference Examples:** Check complete examples in `templates/framework-templates/`
 
 ---
 
-請根據你的專案需求自定義以下內容：
+Please customize the following content based on your project requirements:
 
-## 技術棧
+## Tech Stack
 
-> 🔥 **必填項目** - AI 需要知道你的技術棧才能提供正確建議
+> 🔥 **Required Item** - AI needs to know your tech stack to provide correct suggestions
 
-- **前端框架：** <!-- 例如：Vue 3, React, Angular -->
-- **狀態管理：** <!-- 例如：Pinia, Vuex, Redux, Zustand -->
-- **UI 組件庫：** <!-- 例如：Vant, Ant Design, Material UI, Shadcn -->
-- **測試框架：** <!-- 例如：Vitest, Jest, Cypress -->
-- **樣式方案：** <!-- 例如：CSS 變數, Tailwind CSS, Styled Components -->
+- **Frontend Framework:** <!-- e.g., Vue 3, React, Angular -->
+- **State Management:** <!-- e.g., Pinia, Vuex, Redux, Zustand -->
+- **UI Component Library:** <!-- e.g., Vant, Ant Design, Material UI, Shadcn -->
+- **Testing Framework:** <!-- e.g., Vitest, Jest, Cypress -->
+- **Styling Solution:** <!-- e.g., CSS Variables, Tailwind CSS, Styled Components -->
 
-## 開發規範
+## Development Standards
 
-### 程式碼風格
-- 使用 TypeScript 嚴格模式
-- 遵循 ESLint 規則
-- 統一的程式碼格式化
+### Code Style
+- Use TypeScript strict mode
+- Follow ESLint rules
+- Unified code formatting
 
-### 組件開發
-- 組件命名規範：<!-- 例如：PascalCase.vue -->
-- Props 定義規範：<!-- 例如：使用 TypeScript 介面定義 -->
-- 事件處理規範：<!-- 例如：使用 emit 定義事件 -->
+### Component Development
+- Component naming convention: <!-- e.g., PascalCase.vue -->
+- Props definition standard: <!-- e.g., Use TypeScript interface definitions -->
+- Event handling standard: <!-- e.g., Use emit to define events -->
 
-### 測試規範
-- 測試檔案位置：<!-- 例如：__tests__ 目錄或 .test.ts 後綴 -->
-- 測試覆蓋率要求：<!-- 例如：80% 以上 -->
-- 測試命名規範：<!-- 例如：describe + it 結構 -->
+### Testing Standards
+- Test file location: <!-- e.g., __tests__ directory or .test.ts suffix -->
+- Test coverage requirement: <!-- e.g., 80% or above -->
+- Test naming convention: <!-- e.g., describe + it structure -->
 
-## 專案結構
+## Project Structure
 
-### 目錄組織
+### Directory Organization
 
-> 🔥 **必填項目** - 請填入你的實際專案結構
+> 🔥 **Required Item** - Please fill in your actual project structure
 
 ```
-<!-- 請填入你的實際目錄結構，例如：
+<!-- Please fill in your actual directory structure, for example:
 src/
-├── components/     # 組件目錄
-├── composables/    # 組合式函數
-├── pages/          # 頁面檔案
-├── stores/         # 狀態管理
-└── utils/          # 工具函數
+├── components/     # Component directory
+├── composables/    # Composable functions
+├── pages/          # Page files
+├── stores/         # State management
+└── utils/          # Utility functions
 
-或者 Nuxt 3 結構：
-├── components/     # Vue 組件
-├── composables/    # 組合式函數
-├── pages/          # 路由頁面
-├── stores/         # Pinia 狀態管理
-├── assets/         # 靜態資源
-└── public/         # 公開檔案
+Or Nuxt 3 structure:
+├── components/     # Vue components
+├── composables/    # Composable functions
+├── pages/          # Route pages
+├── stores/         # Pinia state management
+├── assets/         # Static assets
+└── public/         # Public files
 -->
 ```
 
-### 檔案命名
-- 組件：`PascalCase.vue`
-- 頁面：`kebab-case.vue`
-- 工具函數：`camelCase.ts`
-- 常數：`UPPER_SNAKE_CASE.ts`
+### File Naming
+- Components: `PascalCase.vue`
+- Pages: `kebab-case.vue`
+- Utility functions: `camelCase.ts`
+- Constants: `UPPER_SNAKE_CASE.ts`
 
-## 最佳實踐
+## Best Practices
 
-### DRY 原則 (Don't Repeat Yourself)
-- 抽取共用邏輯到 composables
-- 建立可重用的組件
-- 統一的 API 呼叫方式
+### DRY Principle (Don't Repeat Yourself)
+- Extract shared logic to composables
+- Create reusable components
+- Unified API calling approach
 
-### KISS 原則 (Keep It Simple, Stupid)
-- 優先選擇簡單直接的解決方案
-- 避免過度抽象和複雜設計
-- 組件職責單一，易於理解
+### KISS Principle (Keep It Simple, Stupid)
+- Prioritize simple and direct solutions
+- Avoid over-abstraction and complex design
+- Single responsibility components, easy to understand
 
-### TypeScript 使用
-- 避免使用 `any` 類型
-- 完整的介面定義
-- 明確的函數返回類型
+### TypeScript Usage
+- Avoid using `any` type
+- Complete interface definitions
+- Explicit function return types
 
-## 開發工作流程
+## Development Workflow
 
-### TDD 四階段流程
-1. **設計階段** - 需求分析與方案設計
-2. **測試階段** - 撰寫測試案例
-3. **實作階段** - 實作功能讓測試通過
-4. **重構階段** - 優化程式碼品質
+### TDD Four-Stage Process
+1. **Design Stage** - Requirements analysis and solution design
+2. **Testing Stage** - Write test cases
+3. **Implementation Stage** - Implement features to make tests pass
+4. **Refactoring Stage** - Optimize code quality
 
-### Git 提交規範
-- feat: 新功能
-- fix: 修復問題
-- docs: 文檔更新
-- style: 程式碼格式調整
-- refactor: 重構
-- test: 測試相關
+### Git Commit Standards
+- feat: New features
+- fix: Bug fixes
+- docs: Documentation updates
+- style: Code formatting adjustments
+- refactor: Refactoring
+- test: Test-related
 
 ---
 
-## ✅ 完成檢查清單
+## ✅ Completion Checklist
 
-在開始使用 TDD 工作流程前，請確認已完成：
+Before starting to use the TDD workflow, please confirm completion of:
 
-- [ ] **技術棧** - 填入所有使用的框架和工具
-- [ ] **專案結構** - 更新為你的實際目錄結構
-- [ ] **組件命名規範** - 定義清楚的命名規則
-- [ ] **測試規範** - 指定測試檔案位置和命名
-- [ ] **檔案命名** - 確認各類型檔案的命名規範
+- [ ] **Tech Stack** - Fill in all frameworks and tools used
+- [ ] **Project Structure** - Update to your actual directory structure
+- [ ] **Component Naming Convention** - Define clear naming rules
+- [ ] **Testing Standards** - Specify test file locations and naming
+- [ ] **File Naming** - Confirm naming conventions for various file types
 
-💡 **提示：** 
-- 參考 `tdd-workflow-package/templates/framework-templates/` 中的完整範例
-- 使用 `.kiro/dev/ai-initialization-guide.md` 與 AI 確認設定
-- 可以先填入基本項目，其他內容逐步完善
-- 定期檢視和更新這些準則
+💡 **Tips:** 
+- Reference complete examples in `tdd-workflow-package/templates/framework-templates/`
+- Use `.kiro/dev/ai-initialization-guide.md` to confirm setup with AI
+- You can start with basic items and gradually improve other content
+- Regularly review and update these guidelines
 
-🚀 **完成後：** 在 AI 助手中輸入「設計 [功能名稱]」開始你的第一個 TDD 開發！
+🚀 **After Completion:** Input "Design [feature name]" in your AI assistant to start your first TDD development!

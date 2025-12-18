@@ -2,70 +2,70 @@
 inclusion: manual
 ---
 
-# React + Next.js 開發準則與最佳實踐
+# React + Next.js Development Guidelines & Best Practices
 
-## 🚨 開發前必讀
+## 🚨 Must Read Before Development
 
-### UI 組件開發流程
-開發任何 UI 組件時，**必須**按照以下順序檢查：
+### UI Component Development Process
+When developing any UI component, **must** check in the following order:
 
-1. **Shadcn/ui** - 檢查 https://ui.shadcn.com/docs/components
-2. **專案現有組件** - 檢查 `components/` 目錄
-3. **建立新組件** - 只有前兩者都無法滿足時才建立
+1. **Shadcn/ui** - Check https://ui.shadcn.com/docs/components
+2. **Existing Project Components** - Check `components/` directory
+3. **Create New Component** - Only when the first two cannot meet requirements
 
 ---
 
-## 核心開發原則
+## Core Development Principles
 
-### DRY 原則 (Don't Repeat Yourself)
-避免重複程式碼，提高可維護性：
+### DRY Principle (Don't Repeat Yourself)
+Avoid duplicate code and improve maintainability:
 
-**組件重用策略**
-- 抽取共用邏輯到 `hooks/` 或 `lib/`
-- 建立可重用的 UI 組件放在 `components/ui/`
-- 使用 props 和 composition 提高組件靈活性
+**Component Reuse Strategy**
+- Extract shared logic to `hooks/` or `lib/`
+- Create reusable UI components in `components/ui/`
+- Use props and composition to improve component flexibility
 
-### KISS 原則 (Keep It Simple, Stupid)
-保持程式碼簡單直觀，避免過度設計：
+### KISS Principle (Keep It Simple, Stupid)
+Keep code simple and intuitive, avoid over-design:
 
-**簡單優於複雜**
-- 優先選擇簡單直接的解決方案
-- 避免不必要的抽象和過度工程化
-- 一個函數只做一件事，做好一件事
+**Simple Over Complex**
+- Prioritize simple and direct solutions
+- Avoid unnecessary abstraction and over-engineering
+- One function does one thing, and does it well
 
-## React + Next.js 特定規範
+## React + Next.js Specific Guidelines
 
-### React Hooks 優先
-- 優先使用函數組件和 Hooks
-- 自定義 Hooks 放在 `hooks/` 目錄
-- 使用 `useState`, `useEffect`, `useMemo`, `useCallback` 等
+### React Hooks Priority
+- Prioritize functional components and Hooks
+- Custom Hooks go in `hooks/` directory
+- Use `useState`, `useEffect`, `useMemo`, `useCallback`, etc.
 
-### Next.js 目錄結構
+### Next.js Directory Structure
 - `app/` - App Router (Next.js 13+)
-- `components/` - React 組件
-- `hooks/` - 自定義 Hooks
-- `lib/` - 工具函數和配置
-- `public/` - 靜態資源
+- `components/` - React components
+- `hooks/` - Custom Hooks
+- `lib/` - Utility functions and configurations
+- `public/` - Static assets
 
-### TypeScript 嚴格模式
-- 避免使用 `any` 類型
-- 所有組件都要定義 Props 介面
-- 使用泛型提高類型安全性
+### TypeScript Strict Mode
+- Avoid using `any` type
+- All components must define Props interfaces
+- Use generics to improve type safety
 
-### Shadcn/ui 組件使用規範
+### Shadcn/ui Component Usage Guidelines
 
-**安裝方式：**
+**Installation:**
 ```bash
 npx shadcn-ui@latest add button
 npx shadcn-ui@latest add input
 npx shadcn-ui@latest add dialog
 ```
 
-### 樣式系統
+### Styling System
 
-**使用 Shadcn/ui + Tailwind CSS：**
+**Using Shadcn/ui + Tailwind CSS:**
 
-**1. 使用 Shadcn 預設的語義化 classes：**
+**1. Use Shadcn's default semantic classes:**
 ```tsx
 export function CustomComponent() {
   return (
@@ -76,18 +76,18 @@ export function CustomComponent() {
 }
 ```
 
-**2. 客製化顏色 - 在 `tailwind.config.js` 中擴展：**
+**2. Custom colors - extend in `tailwind.config.js`:**
 ```javascript
 // tailwind.config.js
 module.exports = {
   theme: {
     extend: {
       colors: {
-        // 使用 CSS 變數，這樣可以直接用 bg-brand, text-brand 等
+        // Use CSS variables, so you can directly use bg-brand, text-brand, etc.
         brand: 'hsl(var(--brand))',
         'brand-foreground': 'hsl(var(--brand-foreground))',
         
-        // 或者直接定義顏色
+        // Or define colors directly
         primary: {
           50: '#eff6ff',
           500: '#3b82f6',
@@ -99,7 +99,7 @@ module.exports = {
 }
 ```
 
-**3. 在 CSS 中定義對應的變數：**
+**3. Define corresponding variables in CSS:**
 ```css
 /* globals.css */
 :root {
@@ -113,7 +113,7 @@ module.exports = {
 }
 ```
 
-**4. 然後就可以直接使用 Tailwind classes：**
+**4. Then you can directly use Tailwind classes:**
 ```tsx
 export function BrandComponent() {
   return (
@@ -126,43 +126,43 @@ export function BrandComponent() {
 }
 ```
 
-**避免直接寫 inline styles：**
+**Avoid writing inline styles directly:**
 ```tsx
-// ❌ 避免這樣做
+// ❌ Avoid this
 const customStyles = {
   backgroundColor: 'hsl(var(--background))'
 };
 
-// ✅ 改用 Tailwind classes
+// ✅ Use Tailwind classes instead
 <div className="bg-background">
 ```
 
-### 狀態管理
-- 簡單狀態使用 React Context + useReducer
-- 複雜狀態考慮 Zustand 或 Redux Toolkit
-- 伺服器狀態使用 TanStack Query
+### State Management
+- Simple state: use React Context + useReducer
+- Complex state: consider Zustand or Redux Toolkit
+- Server state: use TanStack Query
 
-### 測試框架 (Jest + Testing Library)
-- 使用 Jest 和 React Testing Library
-- 測試檔案位置：
+### Testing Framework (Jest + Testing Library)
+- Use Jest and React Testing Library
+- Test file locations:
   - Components: `components/__tests__/[Name].test.tsx`
   - Hooks: `hooks/__tests__/[name].test.ts`
   - Utils: `lib/__tests__/[name].test.ts`
 
-## 開發檢查清單
+## Development Checklist
 
-### 新功能開發
-- [ ] 遵循 DRY 原則（避免重複程式碼）
-- [ ] 遵循 KISS 原則（保持簡單直觀）
-- [ ] 使用 Tailwind CSS classes
-- [ ] TypeScript 類型定義完整
-- [ ] 組件使用函數組件和 Hooks
-- [ ] 響應式設計
-- [ ] 函數職責單一，長度 < 50 行
+### New Feature Development
+- [ ] Follow DRY principle (avoid duplicate code)
+- [ ] Follow KISS principle (keep simple and intuitive)
+- [ ] Use Tailwind CSS classes
+- [ ] Complete TypeScript type definitions
+- [ ] Components use functional components and Hooks
+- [ ] Responsive design
+- [ ] Single responsibility functions, length < 50 lines
 
-### UI 組件開發
-- [ ] 優先檢查 Shadcn/ui 組件
-- [ ] 檢查專案現有組件
-- [ ] 支援 dark/light 主題
-- [ ] 組件 props 有完整 TypeScript 類型
-- [ ] 可訪問性（a11y）考量
+### UI Component Development
+- [ ] Check Shadcn/ui components first
+- [ ] Check existing project components
+- [ ] Support dark/light themes
+- [ ] Component props have complete TypeScript types
+- [ ] Accessibility (a11y) considerations

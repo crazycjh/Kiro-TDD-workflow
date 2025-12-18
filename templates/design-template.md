@@ -1,59 +1,59 @@
-# 功能設計文件：[功能名稱]
+# Feature Design Document: [Feature Name]
 
-> 此文件作為功能開發的規格書，所有設計必須遵循 `development.md` 的開發準則
+> This document serves as the specification for feature development. All designs must follow the development guidelines in `development.md`
 
-## 1. 功能概述
+## 1. Feature Overview
 
-### 功能目的
-[描述此功能要解決什麼問題]
+### Purpose
+[Describe what problem this feature solves]
 
-### 使用場景
-[描述使用者如何使用此功能]
+### Use Cases
+[Describe how users will use this feature]
 
-### 預期效果
-[描述功能完成後的預期結果]
+### Expected Outcome
+[Describe the expected results after feature completion]
 
 ---
 
-## 2. 技術設計
+## 2. Technical Design
 
-### 檔案結構
+### File Structure
 ```
-需要新增的檔案：
+Files to create:
 - [ ] path/to/new-file.ts
 - [ ] path/to/new-component.vue
 
-需要修改的檔案：
+Files to modify:
 - [ ] path/to/existing-file.ts
 - [ ] path/to/existing-component.vue
 ```
 
-### 組件設計
-**組件名稱：** [ComponentName]
+### Component Design
+**Component Name:** [ComponentName]
 
-**職責：** [單一職責描述，遵循 KISS 原則]
+**Responsibility:** [Single responsibility description, following KISS principle]
 
-**Props 設計：**
+**Props Design:**
 ```typescript
 interface Props {
-  // 必填屬性
+  // Required properties
   name: string;
   
-  // 可選屬性
+  // Optional properties
   value?: string;
   disabled?: boolean;
 }
 ```
 
-**組件結構：**
-- 使用組合式 API
-- 可重用邏輯抽取到 composables
-- 避免過深巢狀（< 3 層）
+**Component Structure:**
+- Use Composition API
+- Extract reusable logic to composables
+- Avoid deep nesting (< 3 levels)
 
-### 狀態管理
-**Store：** [storeName]
+### State Management
+**Store:** [storeName]
 
-**State 設計：**
+**State Design:**
 ```typescript
 interface State {
   items: Item[];
@@ -62,14 +62,14 @@ interface State {
 }
 ```
 
-**Actions：**
-- `fetchItems()` - 獲取資料
-- `updateItem(id, data)` - 更新資料
+**Actions:**
+- `fetchItems()` - Fetch data
+- `updateItem(id, data)` - Update data
 
-### API 介面設計
-**端點：** `GET /api/endpoint`
+### API Interface Design
+**Endpoint:** `GET /api/endpoint`
 
-**請求參數：**
+**Request Parameters:**
 ```typescript
 interface RequestParams {
   id: string;
@@ -77,7 +77,7 @@ interface RequestParams {
 }
 ```
 
-**回應格式：**
+**Response Format:**
 ```typescript
 interface ApiResponse<T> {
   result: boolean;
@@ -88,11 +88,11 @@ interface ApiResponse<T> {
 
 ---
 
-## 3. 類型定義
+## 3. Type Definitions
 
-### TypeScript 介面
+### TypeScript Interfaces
 
-**組件特定類型（定義在組件內）：**
+**Component-specific types (defined within component):**
 ```typescript
 interface Props {
   // ...
@@ -103,7 +103,7 @@ interface Emits {
 }
 ```
 
-**功能特定類型（定義在相關檔案內）：**
+**Feature-specific types (defined in related files):**
 ```typescript
 // stores/example.ts
 interface Item {
@@ -113,39 +113,39 @@ interface Item {
 }
 ```
 
-**共用類型（需要時建立獨立檔案）：**
+**Shared types (create separate file when needed):**
 ```typescript
-// types/api.ts (當跨多個檔案使用時)
+// types/api.ts (when used across multiple files)
 interface ApiResponse<T> {
   result: boolean;
   content: T;
 }
 ```
 
-### 類型組織策略
-- [ ] 組件特定類型 → 定義在組件內
-- [ ] 功能特定類型 → 定義在相關檔案內
-- [ ] 共用類型 → 建立獨立檔案
+### Type Organization Strategy
+- [ ] Component-specific types → Define within component
+- [ ] Feature-specific types → Define in related files
+- [ ] Shared types → Create separate file
 
-### 嚴格模式檢查
-- [ ] 避免使用 `any` 類型
-- [ ] 所有函數有明確返回類型
-- [ ] Props 介面完整定義
-- [ ] 錯誤處理使用聯合類型
+### Strict Mode Checks
+- [ ] Avoid using `any` type
+- [ ] All functions have explicit return types
+- [ ] Complete Props interface definitions
+- [ ] Error handling uses union types
 
 ---
 
-## 4. UI/UX 設計
+## 4. UI/UX Design
 
-### Shadcn Vue 組件
-**需要安裝的組件：**
+### Shadcn Vue Components
+**Components to install:**
 ```bash
 npx shadcn-vue@latest add button
 npx shadcn-vue@latest add input
 npx shadcn-vue@latest add dialog
 ```
 
-**使用方式：**
+**Usage:**
 ```vue
 <template>
   <Button variant="default" size="md">
@@ -154,8 +154,8 @@ npx shadcn-vue@latest add dialog
 </template>
 ```
 
-### CSS 變數使用
-**顏色變數：**
+### CSS Variables Usage
+**Color variables:**
 ```css
 .component {
   background: var(--surface-color);
@@ -168,21 +168,21 @@ npx shadcn-vue@latest add dialog
 }
 ```
 
-**主題支援：**
-- [ ] 使用 CSS 變數（無硬編碼顏色）
-- [ ] 支援 dark/light 主題切換
-- [ ] 所有顏色都有對應的主題變數
+**Theme Support:**
+- [ ] Use CSS variables (no hardcoded colors)
+- [ ] Support dark/light theme switching
+- [ ] All colors have corresponding theme variables
 
-### 響應式設計
+### Responsive Design
 ```css
-/* 手機版 */
+/* Mobile */
 @media (max-width: 768px) {
   .component {
     padding: 1rem;
   }
 }
 
-/* 桌面版 */
+/* Desktop */
 @media (min-width: 1025px) {
   .component {
     padding: 2rem;
@@ -190,18 +190,18 @@ npx shadcn-vue@latest add dialog
 }
 ```
 
-### 可訪問性 (a11y)
-- [ ] 適當的 ARIA 標籤
-- [ ] 鍵盤導航支援
-- [ ] 焦點管理
+### Accessibility (a11y)
+- [ ] Appropriate ARIA labels
+- [ ] Keyboard navigation support
+- [ ] Focus management
 
 ---
 
-## 5. 國際化規劃
+## 5. Internationalization Planning
 
-### 翻譯鍵值結構
+### Translation Key Structure
 
-**en-US.ts：**
+**en-US.ts:**
 ```typescript
 export default {
   [moduleName]: {
@@ -224,7 +224,7 @@ export default {
 }
 ```
 
-**zh-TW.ts：**
+**zh-TW.ts:**
 ```typescript
 export default {
   [moduleName]: {
@@ -247,7 +247,7 @@ export default {
 }
 ```
 
-### 使用方式
+### Usage
 ```vue
 <template>
   <h1>{{ t('moduleName.featureName.title') }}</h1>
@@ -261,41 +261,41 @@ const { t } = useI18n();
 </script>
 ```
 
-### i18n 檢查清單
-- [ ] 所有顯示文字使用 `t()` 函數
-- [ ] 在兩個語言檔案都新增翻譯
-- [ ] Placeholder 也使用 i18n
-- [ ] 翻譯鍵值命名清晰且符合模組結構
+### i18n Checklist
+- [ ] All display text uses `t()` function
+- [ ] Add translations in both language files
+- [ ] Placeholders also use i18n
+- [ ] Translation key naming is clear and follows module structure
 
 ---
 
-## 6. 測試案例規劃
+## 6. Test Case Planning
 
-### Unit Test 項目
+### Unit Test Items
 
-**基本功能測試：**
-- [ ] 測試項目 1：[描述]
-- [ ] 測試項目 2：[描述]
-- [ ] 測試項目 3：[描述]
+**Basic Functionality Tests:**
+- [ ] Test item 1: [Description]
+- [ ] Test item 2: [Description]
+- [ ] Test item 3: [Description]
 
-**邊界條件測試：**
-- [ ] 空值處理
-- [ ] 極大/極小值
-- [ ] 特殊字元處理
+**Boundary Condition Tests:**
+- [ ] Null value handling
+- [ ] Maximum/minimum values
+- [ ] Special character handling
 
-**錯誤處理測試：**
-- [ ] API 錯誤回應
-- [ ] 網路錯誤
-- [ ] 驗證錯誤
+**Error Handling Tests:**
+- [ ] API error responses
+- [ ] Network errors
+- [ ] Validation errors
 
-**類型檢查測試：**
-- [ ] Props 類型驗證
-- [ ] 回傳值類型驗證
+**Type Checking Tests:**
+- [ ] Props type validation
+- [ ] Return value type validation
 
-### Mock 資料結構
+### Mock Data Structure
 ```typescript
 const mockData = {
-  // 測試用的 mock 資料
+  // Mock data for testing
 };
 
 const mockApiResponse = {
@@ -304,126 +304,126 @@ const mockApiResponse = {
 };
 ```
 
-### 測試檔案位置
+### Test File Location
 ```
 [category]/__tests__/[name].test.ts
 ```
 
 ---
 
-## 7. 開發準則檢查
+## 7. Development Guidelines Check
 
-### DRY 原則
-- [ ] 識別可重用的邏輯
-- [ ] 抽取共用組件
-- [ ] 避免重複的樣式定義
-- [ ] 統一的 API 呼叫方式
+### DRY Principle
+- [ ] Identify reusable logic
+- [ ] Extract shared components
+- [ ] Avoid duplicate style definitions
+- [ ] Unified API calling approach
 
-### KISS 原則
-- [ ] 設計簡單直觀
-- [ ] 避免過度抽象
-- [ ] 組件職責單一
-- [ ] 函數長度 < 50 行
-- [ ] 巢狀深度 < 3 層
-- [ ] Props 數量 < 10 個
+### KISS Principle
+- [ ] Simple and intuitive design
+- [ ] Avoid over-abstraction
+- [ ] Single responsibility components
+- [ ] Function length < 50 lines
+- [ ] Nesting depth < 3 levels
+- [ ] Props count < 10
 
-### TypeScript 嚴格模式
-- [ ] 避免 `any` 類型
-- [ ] 明確的返回類型
-- [ ] 完整的介面定義
-- [ ] 適當的類型組織
+### TypeScript Strict Mode
+- [ ] Avoid `any` type
+- [ ] Explicit return types
+- [ ] Complete interface definitions
+- [ ] Appropriate type organization
 
-### UI 開發
-- [ ] 優先使用 Shadcn Vue 組件
-- [ ] 使用 CSS 變數
-- [ ] 支援主題切換
-- [ ] 響應式設計
-- [ ] 可訪問性考量
+### UI Development
+- [ ] Prioritize Shadcn Vue components
+- [ ] Use CSS variables
+- [ ] Support theme switching
+- [ ] Responsive design
+- [ ] Accessibility considerations
 
-### 國際化
-- [ ] 所有文字使用 i18n
-- [ ] 兩個語言檔案都更新
-- [ ] 翻譯鍵值結構清晰
+### Internationalization
+- [ ] All text uses i18n
+- [ ] Update both language files
+- [ ] Clear translation key structure
 
-### Vue 3 最佳實踐
-- [ ] 使用組合式 API
-- [ ] 邏輯抽取到 composables
-- [ ] 適當使用響應式 API
+### Vue 3 Best Practices
+- [ ] Use Composition API
+- [ ] Extract logic to composables
+- [ ] Appropriate use of reactive APIs
 
-### 效能考量
-- [ ] 避免不必要的響應式資料
-- [ ] 適當的懶載入
-- [ ] 優化的打包策略
+### Performance Considerations
+- [ ] Avoid unnecessary reactive data
+- [ ] Appropriate lazy loading
+- [ ] Optimized bundling strategy
 
-### 安全性
-- [ ] 資料驗證
-- [ ] 錯誤處理
-- [ ] 敏感資料保護
-
----
-
-## 8. 實作步驟
-
-### 步驟 1: 準備工作
-1. [ ] 安裝必要的 Shadcn 組件
-2. [ ] 建立檔案結構
-3. [ ] 新增 i18n 翻譯
-
-### 步驟 2: 核心實作
-1. [ ] 實作類型定義
-2. [ ] 實作組件/函數
-3. [ ] 實作狀態管理
-4. [ ] 整合 API
-
-### 步驟 3: 樣式與 UI
-1. [ ] 使用 CSS 變數
-2. [ ] 實作響應式設計
-3. [ ] 確保主題支援
-
-### 步驟 4: 測試與優化
-1. [ ] 撰寫測試
-2. [ ] 執行測試
-3. [ ] 重構優化
+### Security
+- [ ] Data validation
+- [ ] Error handling
+- [ ] Sensitive data protection
 
 ---
 
-## 9. 注意事項
+## 8. Implementation Steps
 
-### 必須遵守
-- 嚴格遵循 `development.md` 的所有規範
-- 所有文字使用 i18n
-- 所有顏色使用 CSS 變數
-- TypeScript 嚴格模式
-- 組合式 API 優先
+### Step 1: Preparation
+1. [ ] Install necessary Shadcn components
+2. [ ] Create file structure
+3. [ ] Add i18n translations
 
-### 禁止事項
-- ❌ 硬編碼文字
-- ❌ 硬編碼顏色值
-- ❌ 使用 `any` 類型
-- ❌ 手動建立 Shadcn 組件
-- ❌ 過度複雜的設計
+### Step 2: Core Implementation
+1. [ ] Implement type definitions
+2. [ ] Implement components/functions
+3. [ ] Implement state management
+4. [ ] Integrate APIs
 
-### 優先考慮
-- ✅ 簡單直觀的解決方案
-- ✅ 可重用的組件和邏輯
-- ✅ 清晰的命名和結構
-- ✅ 完整的類型定義
-- ✅ 良好的錯誤處理
+### Step 3: Styling & UI
+1. [ ] Use CSS variables
+2. [ ] Implement responsive design
+3. [ ] Ensure theme support
+
+### Step 4: Testing & Optimization
+1. [ ] Write tests
+2. [ ] Execute tests
+3. [ ] Refactor and optimize
 
 ---
 
-## 10. 設計確認
+## 9. Important Notes
 
-### 設計完成檢查清單
-- [ ] 功能概述清晰
-- [ ] 技術設計完整
-- [ ] 類型定義明確
-- [ ] UI/UX 設計合理
-- [ ] i18n 規劃完整
-- [ ] 測試案例充分
-- [ ] 符合所有開發準則
-- [ ] 實作步驟清楚
+### Must Follow
+- Strictly follow all guidelines in `development.md`
+- All text uses i18n
+- All colors use CSS variables
+- TypeScript strict mode
+- Composition API priority
 
-### 下一步
-設計確認後，進入：
-- **階段 1：撰寫測試**
+### Prohibited
+- ❌ Hardcoded text
+- ❌ Hardcoded color values
+- ❌ Using `any` type
+- ❌ Manually creating Shadcn components
+- ❌ Over-complex design
+
+### Prioritize
+- ✅ Simple and intuitive solutions
+- ✅ Reusable components and logic
+- ✅ Clear naming and structure
+- ✅ Complete type definitions
+- ✅ Good error handling
+
+---
+
+## 10. Design Confirmation
+
+### Design Completion Checklist
+- [ ] Clear feature overview
+- [ ] Complete technical design
+- [ ] Clear type definitions
+- [ ] Reasonable UI/UX design
+- [ ] Complete i18n planning
+- [ ] Sufficient test cases
+- [ ] Complies with all development guidelines
+- [ ] Clear implementation steps
+
+### Next Step
+After design confirmation, proceed to:
+- **Stage 1: Write Tests**

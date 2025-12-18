@@ -2,92 +2,92 @@
 inclusion: manual
 ---
 
-# Vue 3 + Nuxt 3 開發準則與最佳實踐
+# Vue 3 + Nuxt 3 Development Guidelines & Best Practices
 
-## 🚨 開發前必讀
+## 🚨 Must Read Before Development
 
-### UI 組件開發流程
-開發任何 UI 組件時，**必須**按照以下順序檢查：
+### UI Component Development Process
+When developing any UI component, **must** check in the following order:
 
-1. **Shadcn Vue** - 檢查 https://www.shadcn-vue.com/docs/components
-2. **專案現有組件** - 檢查 `components/` 目錄
-3. **建立新組件** - 只有前兩者都無法滿足時才建立
+1. **Shadcn Vue** - Check https://www.shadcn-vue.com/docs/components
+2. **Existing Project Components** - Check `components/` directory
+3. **Create New Component** - Only when the first two cannot meet requirements
 
-**記住：Shadcn Vue 提供了 30+ 個高品質組件，包括 Button, Input, Select, Dialog, Card, Table, Form 等常用組件。優先使用它們可以確保一致性和減少維護成本。**
+**Remember: Shadcn Vue provides 30+ high-quality components, including Button, Input, Select, Dialog, Card, Table, Form and other common components. Prioritizing them ensures consistency and reduces maintenance costs.**
 
 ---
 
-## 核心開發原則
+## Core Development Principles
 
-### DRY 原則 (Don't Repeat Yourself)
-避免重複程式碼，提高可維護性：
+### DRY Principle (Don't Repeat Yourself)
+Avoid duplicate code and improve maintainability:
 
-**組件重用策略**
-- 抽取共用邏輯到 `composables/` 
-- 建立可重用的 UI 組件放在 `components/UI/`
-- 使用 props 和 slots 提高組件靈活性
+**Component Reuse Strategy**
+- Extract shared logic to `composables/`
+- Create reusable UI components in `components/UI/`
+- Use props and slots to improve component flexibility
 
-**樣式重用**
-- **使用原生 CSS 和 CSS 變數系統** (`assets/styles/theme.css`)
-- 統一使用 CSS 變數進行主題化設計
-- 避免重複的樣式定義
-- **禁止**在組件中硬編碼顏色值
+**Style Reuse**
+- **Use native CSS and CSS variables system** (`assets/styles/theme.css`)
+- Consistently use CSS variables for theming design
+- Avoid duplicate style definitions
+- **Prohibit** hardcoding color values in components
 
-### KISS 原則 (Keep It Simple, Stupid)
-保持程式碼簡單直觀，避免過度設計：
+### KISS Principle (Keep It Simple, Stupid)
+Keep code simple and intuitive, avoid over-design:
 
-**簡單優於複雜**
-- 優先選擇簡單直接的解決方案
-- 避免不必要的抽象和過度工程化
-- 一個函數只做一件事，做好一件事
+**Simple Over Complex**
+- Prioritize simple and direct solutions
+- Avoid unnecessary abstraction and over-engineering
+- One function does one thing, and does it well
 
-**可讀性優先**
-- 程式碼應該自我解釋，減少註解需求
-- 使用清晰的變數和函數命名
-- 避免過長的函數（建議不超過 50 行）
-- 避免過深的巢狀結構（建議不超過 3 層）
+**Readability First**
+- Code should be self-explanatory, reducing comment requirements
+- Use clear variable and function naming
+- Avoid overly long functions (recommended < 50 lines)
+- Avoid overly deep nesting (recommended < 3 levels)
 
-## Vue 3 + Nuxt 3 特定規範
+## Vue 3 + Nuxt 3 Specific Guidelines
 
-### 組合式 API 優先
-- 優先使用組合式 API
-- 邏輯分組使用 composables
-- 響應式資料使用 `ref` 或 `reactive`
-- 計算屬性使用 `computed`
+### Composition API Priority
+- Prioritize Composition API
+- Group logic using composables
+- Use `ref` or `reactive` for reactive data
+- Use `computed` for computed properties
 
-### Nuxt 3 目錄結構
-- `components/` - Vue 組件，自動導入
-- `composables/` - 組合式函數，自動導入
-- `pages/` - 路由頁面，基於檔案系統
-- `stores/` - Pinia 狀態管理
-- `plugins/` - Nuxt 插件
-- `middleware/` - 路由中間件
+### Nuxt 3 Directory Structure
+- `components/` - Vue components, auto-imported
+- `composables/` - Composable functions, auto-imported
+- `pages/` - Route pages, file-system based
+- `stores/` - Pinia state management
+- `plugins/` - Nuxt plugins
+- `middleware/` - Route middleware
 
-### TypeScript 嚴格模式
-- 避免使用 `any` 類型，優先使用具體類型或 `unknown`
-- 所有函數都要明確定義返回類型
-- Props 介面必須完整定義，包含可選屬性標記
+### TypeScript Strict Mode
+- Avoid using `any` type, prioritize specific types or `unknown`
+- All functions must explicitly define return types
+- Props interfaces must be completely defined, including optional property markers
 
-### Shadcn Vue 組件使用規範
+### Shadcn Vue Component Usage Guidelines
 
-**安裝方式（唯一正確方式）：**
+**Installation (Only Correct Way):**
 ```bash
-# ✅ 正確：使用官方 CLI 安裝
+# ✅ Correct: Use official CLI installation
 npx shadcn-vue@latest add button
 npx shadcn-vue@latest add input
 npx shadcn-vue@latest add dialog
 ```
 
-**重要規則：**
-- **禁止**手動建立 Shadcn 組件檔案
-- **禁止**修改 Shadcn 組件核心邏輯
-- **必須**每次只安裝一個組件（CLI 限制）
+**Important Rules:**
+- **Prohibit** manually creating Shadcn component files
+- **Prohibit** modifying Shadcn component core logic
+- **Must** install only one component at a time (CLI limitation)
 
-### 樣式系統
+### Styling System
 
-**使用 Shadcn Vue + Tailwind CSS：**
+**Using Shadcn Vue + Tailwind CSS:**
 
-**1. 使用 Shadcn 預設的語義化 classes：**
+**1. Use Shadcn's default semantic classes:**
 ```vue
 <template>
   <div class="bg-background text-foreground border border-border rounded-lg p-4">
@@ -96,18 +96,18 @@ npx shadcn-vue@latest add dialog
 </template>
 ```
 
-**2. 客製化顏色 - 在 `tailwind.config.js` 中擴展：**
+**2. Custom colors - extend in `tailwind.config.js`:**
 ```javascript
 // tailwind.config.js
 module.exports = {
   theme: {
     extend: {
       colors: {
-        // 使用 CSS 變數，這樣可以直接用 bg-brand, text-brand 等
+        // Use CSS variables, so you can directly use bg-brand, text-brand, etc.
         brand: 'hsl(var(--brand))',
         'brand-foreground': 'hsl(var(--brand-foreground))',
         
-        // 或者直接定義顏色
+        // Or define colors directly
         primary: {
           50: '#eff6ff',
           500: '#3b82f6',
@@ -119,7 +119,7 @@ module.exports = {
 }
 ```
 
-**3. 在 CSS 中定義對應的變數：**
+**3. Define corresponding variables in CSS:**
 ```css
 :root {
   --brand: 221.2 83.2% 53.3%;
@@ -132,7 +132,7 @@ module.exports = {
 }
 ```
 
-**4. 然後就可以直接使用 Tailwind classes：**
+**4. Then you can directly use Tailwind classes:**
 ```vue
 <template>
   <div class="bg-brand text-brand-foreground">
@@ -143,23 +143,23 @@ module.exports = {
 </template>
 ```
 
-**避免直接寫 CSS：**
+**Avoid writing CSS directly:**
 ```vue
-<!-- ❌ 避免這樣做 -->
+<!-- ❌ Avoid this -->
 <style scoped>
 .custom-style {
   background-color: hsl(var(--background));
 }
 </style>
 
-<!-- ✅ 改用 Tailwind classes -->
+<!-- ✅ Use Tailwind classes instead -->
 <div class="bg-background">
 ```
 
-### 國際化 (Vue i18n)
-- **禁止**在組件中直接寫入顯示文字
-- 所有使用者可見的文字都必須使用 i18n
-- 語言檔案位於 `locales/` 目錄
+### Internationalization (Vue i18n)
+- **Prohibit** writing display text directly in components
+- All user-visible text must use i18n
+- Language files located in `locales/` directory
 
 ```vue
 <template>
@@ -172,10 +172,10 @@ const { t } = useI18n();
 </script>
 ```
 
-### 狀態管理 (Pinia)
-- 使用 Pinia 進行狀態管理
-- Store 檔案位於 `stores/` 目錄
-- 使用組合式 API 風格
+### State Management (Pinia)
+- Use Pinia for state management
+- Store files located in `stores/` directory
+- Use Composition API style
 
 ```typescript
 export const useFeatureStore = defineStore('feature', () => {
@@ -184,7 +184,7 @@ export const useFeatureStore = defineStore('feature', () => {
   
   async function fetchItems() {
     loading.value = true;
-    // API 呼叫
+    // API call
     loading.value = false;
   }
   
@@ -192,31 +192,31 @@ export const useFeatureStore = defineStore('feature', () => {
 });
 ```
 
-### 測試框架 (Vitest)
-- 使用 Vitest 作為測試框架
-- 使用 `@vue/test-utils` 測試 Vue 組件
-- 測試檔案位置：
+### Testing Framework (Vitest)
+- Use Vitest as testing framework
+- Use `@vue/test-utils` for Vue component testing
+- Test file locations:
   - Composables: `composables/__tests__/[name].test.ts`
   - Components: `components/[Category]/__tests__/[Name].test.ts`
   - Stores: `stores/__tests__/[name].test.ts`
 
-## 開發檢查清單
+## Development Checklist
 
-### 新功能開發
-- [ ] 遵循 DRY 原則（避免重複程式碼）
-- [ ] 遵循 KISS 原則（保持簡單直觀）
-- [ ] 使用 CSS 變數（禁止硬編碼顏色）
-- [ ] 所有文字使用 i18n（`t()` 函數）
-- [ ] TypeScript 類型定義完整
-- [ ] 組件使用組合式 API
-- [ ] 響應式設計（Media Queries）
-- [ ] 函數職責單一，長度 < 50 行
-- [ ] 避免過深巢狀（< 3 層）
+### New Feature Development
+- [ ] Follow DRY principle (avoid duplicate code)
+- [ ] Follow KISS principle (keep simple and intuitive)
+- [ ] Use CSS variables (prohibit hardcoded colors)
+- [ ] All text uses i18n (`t()` function)
+- [ ] Complete TypeScript type definitions
+- [ ] Components use Composition API
+- [ ] Responsive design (Media Queries)
+- [ ] Single responsibility functions, length < 50 lines
+- [ ] Avoid deep nesting (< 3 levels)
 
-### UI 組件開發
-- [ ] 優先檢查 Shadcn Vue 組件
-- [ ] 檢查專案現有組件
-- [ ] 使用 CSS 變數確保主題一致性
-- [ ] 支援 dark/light 主題切換
-- [ ] 組件 props < 10 個
-- [ ] 可訪問性（a11y）考量
+### UI Component Development
+- [ ] Check Shadcn Vue components first
+- [ ] Check existing project components
+- [ ] Use CSS variables for theme consistency
+- [ ] Support dark/light theme switching
+- [ ] Component props < 10
+- [ ] Accessibility (a11y) considerations

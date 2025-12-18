@@ -1,294 +1,316 @@
 # Kiro TDD Workflow
 
-🎯 基於測試驅動開發 (TDD) 的完整工作流程工具，專為 Vue 3 + Nuxt 3 專案設計。
+🎯 A complete Test-Driven Development (TDD) workflow tool that supports multiple modern frontend frameworks.
 
-## 特色功能
+## Key Features
 
-- 📝 **四階段 TDD 流程** - 設計 → 測試 → 實作 → 驗證
-- 🎨 **完整設計模板** - 標準化的功能設計文件
-- 🧪 **測試驅動開發** - 確保程式碼品質和功能正確性
-- ⚙️ **開發準則整合** - DRY、KISS 原則，TypeScript 嚴格模式
-- 🌍 **國際化支援** - 完整的 i18n 規劃和實作
-- 🎭 **主題系統** - CSS 變數系統，支援 dark/light 主題
-- 📱 **響應式設計** - 移動端優先的設計原則
+- 📝 **Four-Stage TDD Process** - Design → Test → Implement → Verify
+- 🎨 **Complete Design Templates** - Standardized feature design documentation
+- 🧪 **Test-Driven Development** - Ensures code quality and functionality
+- ⚙️ **Development Guidelines Integration** - DRY, KISS principles, TypeScript strict mode
+- 🌍 **Internationalization Support** - Complete i18n planning and implementation
+- 🎭 **Theme System** - CSS variables system with dark/light theme support
+- 📱 **Responsive Design** - Mobile-first design principles
 
-## 快速開始
+## Quick Start
 
-### 安裝使用
+### Installation
 
 ```bash
-# 在專案中初始化 TDD 工作流程
+# Initialize TDD workflow in your project
 npx kiro-tdd-workflow init
 
-# 設定框架類型和開發準則
+# Configure framework type and development guidelines
 npx kiro-tdd-workflow setup
 
-# 或使用互動式安裝
+# Or use interactive installation
 npx kiro-tdd-workflow
 ```
 
-### AI 助手整合
+### AI Assistant Integration
 
-初始化完成後，使用 `.kiro/dev/ai-initialization-guide.md` 與你的 AI 助手確認設定：
+After initialization, use `.kiro/dev/ai-initialization-guide.md` to confirm setup with your AI assistant:
 
-1. 複製 `ai-initialization-guide.md` 的內容
-2. 貼給你的 AI 助手（如 Claude、ChatGPT、Kiro 等）
-3. AI 會幫你檢查缺少的文件和配置
-4. 根據建議完成剩餘設定
-5. 開始使用 TDD 工作流程
+1. Copy the content of `ai-initialization-guide.md`
+2. Share it with your AI assistant (Claude, ChatGPT, Kiro, etc.)
+3. AI will help check for missing files and configurations
+4. Complete remaining setup based on suggestions
+5. Start using the TDD workflow
 
-### 基本使用
+### Basic Usage
 
 ```bash
-# 1. 初始化工作流程
+# 1. Initialize workflow
 npx kiro-tdd-workflow init
 
-# 2. 設定框架類型（可選）
+# 2. Configure framework type (optional)
 npx kiro-tdd-workflow setup
-# 可以選擇預設模板或跳過建立空白文件
+# Choose default templates or skip to create blank files
 
-# 3. 與 AI 確認設定
-# 將 .kiro/dev/ai-initialization-guide.md 內容複製給 AI 助手
+# 3. Confirm setup with AI
+# Copy .kiro/dev/ai-initialization-guide.md content to AI assistant
 
-# 4. 開始開發新功能
-# 在你的 AI 助手中使用：
-「設計 useNotification composable」
+# 4. Start developing new features
+# Use in your AI assistant:
+"Design useNotification composable"
 
-# 5. 按照四階段流程開發
-「撰寫測試」    # 階段 1
-「實作功能」    # 階段 2  
-「執行測試」    # 階段 3
+# 5. Follow the four-stage development process
+"Write tests"        # Stage 1
+"Implement feature"  # Stage 2  
+"Run tests"         # Stage 3
 ```
 
-## TDD 四階段流程
+## Four-Stage TDD Process
 
-### 階段 0: 設計規劃 📝
-- 需求分析與方案討論
-- 產生完整的功能設計文件
-- 遵循所有開發準則和最佳實踐
+### Stage 0: Design Planning 📝
+- Requirements analysis and solution discussion
+- Generate complete feature design documentation
+- Follow all development guidelines and best practices
 
-### 階段 1: 撰寫測試 🧪
-- 根據設計文件撰寫 unit test
-- 測試應該失敗（Red）
-- 使用 Vitest 測試框架
+### Stage 1: Write Tests 🧪
+- Write unit tests based on design documentation
+- Tests should fail (Red)
+- Use Vitest testing framework
 
-### 階段 2: 實作功能 ⚙️
-- 根據設計文件實作功能
-- 讓測試通過（Green）
-- 遵循 DRY、KISS 原則
+### Stage 2: Implement Feature ⚙️
+- Implement feature based on design documentation
+- Make tests pass (Green)
+- Follow DRY, KISS principles
 
-### 階段 3: 執行測試與重構 ✅
-- 執行測試確認通過
-- 重構優化程式碼（Refactor）
-- 功能開發完成
+### Stage 3: Run Tests & Refactor ✅
+- Run tests to confirm they pass
+- Refactor and optimize code (Refactor)
+- Feature development complete
 
-## 目錄結構
+## Directory Structure
 
-初始化後會在專案中建立以下結構：
+After initialization, the following structure will be created in your project:
 
 ```
 .kiro/
 ├── dev/
-│   ├── README.md                    # 工作流程說明
-│   ├── tdd-workflow.md              # 完整流程文件
-│   ├── design-template.md           # 設計文件模板
-│   ├── ai-initialization-guide.md   # AI 初始化指南
-│   └── designs/                     # 功能設計文件目錄
+│   ├── README.md                    # Workflow documentation
+│   ├── tdd-workflow.md              # Complete process documentation
+│   ├── design-template.md           # Design document template
+│   ├── ai-initialization-guide.md   # AI initialization guide
+│   └── designs/                     # Feature design documents directory
 │       └── README.md
 └── steering/
-    └── development.md               # 開發準則與最佳實踐
+    └── development.md               # Development guidelines & best practices
 ```
 
-## 核心原則
+## Core Principles
 
-### DRY 原則 (Don't Repeat Yourself)
-- 抽取共用邏輯到 composables
-- 建立可重用的 UI 組件
-- 統一的 API 呼叫方式
-- 避免重複的樣式定義
+### DRY Principle (Don't Repeat Yourself)
+- Extract shared logic into composables
+- Create reusable UI components
+- Unified API calling approach
+- Avoid duplicate style definitions
 
-### KISS 原則 (Keep It Simple, Stupid)
-- 優先選擇簡單直接的解決方案
-- 避免過度抽象和複雜設計
-- 組件職責單一，易於理解
-- 函數長度 < 50 行，巢狀 < 3 層
+### KISS Principle (Keep It Simple, Stupid)
+- Prioritize simple and direct solutions
+- Avoid over-abstraction and complex design
+- Single responsibility components, easy to understand
+- Function length < 50 lines, nesting < 3 levels
 
-### TypeScript 嚴格模式
-- 避免使用 `any` 類型
-- 完整的 Props 和 API 介面定義
-- 明確的函數返回類型
-- 適當的類型組織策略
+### TypeScript Strict Mode
+- Avoid using `any` type
+- Complete Props and API interface definitions
+- Explicit function return types
+- Appropriate type organization strategy
 
-## 技術棧支援
+## Supported Tech Stack
 
-### 前端框架
-- ✅ **Vue 3** - 組合式 API 優先
-- ✅ **Nuxt 3** - SSR 支援
-- ✅ **TypeScript** - 嚴格類型檢查
+### Frontend Frameworks
+- ✅ **React + Next.js** - App Router, Shadcn/ui components
+- ✅ **Vue 3 + Nuxt 3** - Composition API, SSR support
+- ✅ **Vue 3 + Vite** - Lightweight development environment
+- ✅ **TypeScript** - Strict type checking, universal project support
 
-### UI 組件
-- ✅ **Shadcn Vue** - 優先使用的組件庫
-- ✅ **CSS 變數系統** - 主題化設計
-- ✅ **響應式設計** - 移動端優先
+### UI Component Libraries
+- ✅ **Shadcn/ui** - React ecosystem
+- ✅ **Shadcn Vue** - Vue ecosystem
+- ✅ **CSS Variables System** - Theming design
+- ✅ **Responsive Design** - Mobile-first approach
 
-### 測試框架
-- ✅ **Vitest** - 快速的測試框架
-- ✅ **@vue/test-utils** - Vue 組件測試
-- ✅ **測試驅動開發** - TDD 流程
+### Testing Frameworks
+- ✅ **Vitest** - Fast testing for Vue projects
+- ✅ **Jest + Testing Library** - React project testing
+- ✅ **@vue/test-utils** - Vue component testing
+- ✅ **Test-Driven Development** - Complete TDD process
 
-### 狀態管理
-- ✅ **Pinia** - Vue 3 官方狀態管理
-- ✅ **組合式 API** - 現代化的狀態管理
+### State Management
+- ✅ **Pinia** - Vue 3 official state management
+- ✅ **Zustand/Redux** - React state management
+- ✅ **Composition API** - Modern state management
 
-### 國際化
-- ✅ **Vue i18n** - 多語言支援
-- ✅ **完整翻譯規劃** - 英文/中文支援
+### Internationalization
+- ✅ **Vue i18n** - Vue multilingual support
+- ✅ **Next.js i18n** - React internationalization
+- ✅ **Complete Translation Planning** - English/Chinese support
 
-## 使用範例
+## Usage Examples
 
-### 開發新的 Composable
+### Vue Project - Developing Composable
 
 ```bash
-# 階段 0: 設計
-「設計一個 useNotification composable」
-# → 建立 .kiro/dev/designs/use-notification-composable.md
+# Stage 0: Design
+"Design a useNotification composable"
+# → Create .kiro/dev/designs/use-notification-composable.md
 
-# 階段 1: 測試
-「撰寫測試」
-# → 建立 composables/__tests__/useNotification.test.ts
+# Stage 1: Test
+"Write tests"
+# → Create composables/__tests__/useNotification.test.ts
 
-# 階段 2: 實作
-「實作功能」
-# → 建立 composables/useNotification.ts
+# Stage 2: Implementation
+"Implement feature"
+# → Create composables/useNotification.ts
 
-# 階段 3: 驗證
-「執行測試」
-# → 執行測試並確認通過
+# Stage 3: Verification
+"Run tests"
+# → Execute tests and confirm they pass
 ```
 
-### 開發新的 UI 組件
+### React Project - Developing Custom Hook
 
 ```bash
-# 階段 0: 設計
-「設計一個 StatusBadge 組件」
-# → 建立 .kiro/dev/designs/status-badge-component.md
+# Stage 0: Design
+"Design a useNotification hook"
+# → Create .kiro/dev/designs/use-notification-hook.md
 
-# 階段 1: 測試
-「撰寫測試」
-# → 建立 components/UI/__tests__/StatusBadge.test.ts
+# Stage 1: Test
+"Write tests"
+# → Create hooks/__tests__/useNotification.test.ts
 
-# 階段 2: 實作
-「實作功能」
-# → 安裝 Shadcn Badge: npx shadcn-vue@latest add badge
-# → 建立 components/UI/StatusBadge.vue
+# Stage 2: Implementation
+"Implement feature"
+# → Create hooks/useNotification.ts
 
-# 階段 3: 驗證
-「執行測試」
-# → 執行測試並確認通過
+# Stage 3: Verification
+"Run tests"
+# → Execute tests and confirm they pass
 ```
 
-## 指令參考
-
-### CLI 指令
+### Developing UI Components
 
 ```bash
-# 初始化專案
+# Stage 0: Design
+"Design a StatusBadge component"
+# → Create .kiro/dev/designs/status-badge-component.md
+
+# Stage 1: Test
+"Write tests"
+# → React: components/__tests__/StatusBadge.test.tsx
+# → Vue: components/UI/__tests__/StatusBadge.test.ts
+
+# Stage 2: Implementation
+"Implement feature"
+# → React: npx shadcn-ui@latest add badge
+# → Vue: npx shadcn-vue@latest add badge
+# → Create corresponding component files
+
+# Stage 3: Verification
+"Run tests"
+# → Execute tests and confirm they pass
+```
+
+## Command Reference
+
+### CLI Commands
+
+```bash
+# Initialize project
 npx kiro-tdd-workflow init
 
-# 互動式設定
+# Interactive setup
 npx kiro-tdd-workflow setup
 
-# 顯示使用指南
+# Show usage guide
 npx kiro-tdd-workflow help-guide
 
-# 互動式選單
+# Interactive menu
 npx kiro-tdd-workflow
 ```
 
-### AI 助手指令
+### AI Assistant Commands
 
 ```bash
-# 完整 TDD 流程
-「設計 [功能名稱]」        # 階段 0: 設計規劃
-「撰寫測試」              # 階段 1: 撰寫測試
-「實作功能」              # 階段 2: 實作功能
-「執行測試」              # 階段 3: 執行測試
+# Complete TDD process
+"Design [feature name]"     # Stage 0: Design planning
+"Write tests"              # Stage 1: Write tests
+"Implement feature"        # Stage 2: Implement feature
+"Run tests"               # Stage 3: Run tests
 
-# 簡化流程（適用於簡單修復）
-「修復 Bug：[問題描述]」
-「調整 UI：[調整內容]」
-「加入功能：[簡短描述]」
+# Simplified process (for simple fixes)
+"Fix bug: [issue description]"
+"Adjust UI: [adjustment content]"
+"Add feature: [brief description]"
 
-# 其他指令
-「調整設計」
-「重構程式碼」
-「查看設計文件」
+# Other commands
+"Adjust design"
+"Refactor code"
+"View design document"
 ```
 
-## 開發檢查清單
+## Development Checklist
 
-### 新功能開發
-- [ ] 遵循 DRY 原則（避免重複程式碼）
-- [ ] 遵循 KISS 原則（保持簡單直觀）
-- [ ] 使用 CSS 變數（禁止硬編碼顏色）
-- [ ] 所有文字使用 i18n（`t()` 函數）
-- [ ] TypeScript 類型定義完整
-- [ ] 組件使用組合式 API
-- [ ] 響應式設計（Media Queries）
-- [ ] 函數職責單一，長度 < 50 行
-- [ ] 避免過深巢狀（< 3 層）
+### New Feature Development
+- [ ] Follow DRY principle (avoid duplicate code)
+- [ ] Follow KISS principle (keep simple and intuitive)
+- [ ] Use CSS variables (no hardcoded colors)
+- [ ] All text uses i18n (`t()` function)
+- [ ] Complete TypeScript type definitions
+- [ ] Components use Composition API
+- [ ] Responsive design (Media Queries)
+- [ ] Single responsibility functions, length < 50 lines
+- [ ] Avoid deep nesting (< 3 levels)
 
-### UI 組件開發
-- [ ] 優先檢查 Shadcn Vue 組件
-- [ ] 檢查專案現有組件
-- [ ] 使用 CSS 變數確保主題一致性
-- [ ] 支援 dark/light 主題切換
-- [ ] 組件 props < 10 個
-- [ ] 可訪問性（a11y）考量
+### UI Component Development
+- [ ] Check Shadcn Vue components first
+- [ ] Check existing project components
+- [ ] Use CSS variables for theme consistency
+- [ ] Support dark/light theme switching
+- [ ] Component props < 10
+- [ ] Accessibility (a11y) considerations
 
-## 貢獻指南
+## Contributing
 
-歡迎提交 Issue 和 Pull Request！
+Issues and Pull Requests are welcome!
 
-### 開發環境設定
+### Local Development
 
 ```bash
-# 克隆專案
-git clone https://github.com/kiro-team/tdd-workflow.git
-cd tdd-workflow
-
-# 安裝依賴
+# Install dependencies
 npm install
 
-# 開發模式
+# Development mode
 npm run dev
 
-# 建置
+# Build
 npm run build
 
-# 測試
+# Test
 npm test
 ```
 
-## 授權
+## License
 
-MIT License - 詳見 [LICENSE](LICENSE) 文件。
+MIT License - See [LICENSE](LICENSE) file for details.
 
-## 相關連結
+## Related Documents
 
-- [GitHub Repository](https://github.com/kiro-team/tdd-workflow)
-- [Issues](https://github.com/kiro-team/tdd-workflow/issues)
 - [Changelog](CHANGELOG.md)
+- [Publishing Guide](PUBLISH.md)
 
-## 支援
+## Support
 
-如有問題或建議：
+For questions or suggestions:
 
-1. 查看 `.kiro/dev/tdd-workflow.md` 完整流程說明
-2. 參考 `.kiro/dev/design-template.md` 設計模板
-3. 閱讀 `.kiro/steering/development.md` 開發準則
-4. 提交 [GitHub Issue](https://github.com/kiro-team/tdd-workflow/issues)
+1. Check `.kiro/dev/tdd-workflow.md` for complete process documentation
+2. Refer to `.kiro/dev/design-template.md` design template
+3. Read `.kiro/steering/development.md` development guidelines
+4. Check project documentation and examples
 
 ---
 
-**讓 TDD 成為你的開發習慣，提升程式碼品質和開發效率！** 🚀
+**Make TDD your development habit and improve code quality and development efficiency!** 🚀

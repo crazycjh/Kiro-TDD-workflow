@@ -38,13 +38,22 @@ function findProjectRoot(startDir: string = process.cwd()): string {
   return startDir;
 }
 
-async function copyFrameworkSpecificFiles(projectType: string) {
+async function copyFrameworkSpecificFiles(projectType: string, language: string = 'en') {
   const templatesDir = path.join(__dirname, '../../templates');
   const frameworkTemplateDir = path.join(templatesDir, 'framework-templates', projectType);
   
   // 檢查是否有框架特定的模板
   if (await fs.pathExists(frameworkTemplateDir)) {
-    const frameworkDevFile = path.join(frameworkTemplateDir, 'development.md');
+    // 根據語言選擇對應的開發準則文件
+    let frameworkDevFile = path.join(frameworkTemplateDir, 'development.md');
+    
+    if (language === 'zh-TW') {
+      const zhDevFile = path.join(frameworkTemplateDir, 'development.zh-TW.md');
+      if (await fs.pathExists(zhDevFile)) {
+        frameworkDevFile = zhDevFile;
+      }
+    }
+    
     if (await fs.pathExists(frameworkDevFile)) {
       // 覆蓋通用的 development.md 為框架特定版本
       await fs.copy(frameworkDevFile, path.join(STEERING_DIR, 'development.md'));
@@ -98,6 +107,20 @@ export async function initProject(force: boolean = false) {
       }
     }
 
+    // 選擇語言
+    const { language } = await inquirer.prompt([
+      {
+        type: 'list',
+        name: 'language',
+        message: '選擇文件語言 / Choose document language:',
+        choices: [
+          { name: '繁體中文 (Traditional Chinese)', value: 'zh-TW' },
+          { name: 'English', value: 'en' }
+        ],
+        default: 'zh-TW'
+      }
+    ]);
+
     // 創建目錄結構
     await fs.ensureDir(DEV_DIR);
     await fs.ensureDir(STEERING_DIR);
@@ -106,21 +129,33 @@ export async function initProject(force: boolean = false) {
     // 複製模板檔案
     const templatesDir = path.join(__dirname, '../../templates');
     
+    // 根據語言選擇複製對應的模板檔案
+    const getTemplateFile = (baseName: string) => {
+      if (language === 'zh-TW') {
+        const zhFile = `${baseName}.zh-TW.md`;
+        const zhPath = path.join(templatesDir, zhFile);
+        if (fs.existsSync(zhPath)) {
+          return zhFile;
+        }
+      }
+      return `${baseName}.md`;
+    };
+    
     // 複製 TDD 工作流程文件
     await fs.copy(
-      path.join(templatesDir, 'tdd-workflow.md'),
+      path.join(templatesDir, getTemplateFile('tdd-workflow')),
       path.join(DEV_DIR, 'tdd-workflow.md')
     );
 
     // 複製設計模板
     await fs.copy(
-      path.join(templatesDir, 'design-template.md'),
+      path.join(templatesDir, getTemplateFile('design-template')),
       path.join(DEV_DIR, 'design-template.md')
     );
 
     // 複製 README
     await fs.copy(
-      path.join(templatesDir, 'dev-readme.md'),
+      path.join(templatesDir, getTemplateFile('dev-readme')),
       path.join(DEV_DIR, 'README.md')
     );
 
@@ -128,13 +163,13 @@ export async function initProject(force: boolean = false) {
 
     // 創建 designs README
     await fs.copy(
-      path.join(templatesDir, 'designs-readme.md'),
+      path.join(templatesDir, getTemplateFile('designs-readme')),
       path.join(DESIGNS_DIR, 'README.md')
     );
 
     // 複製 AI 初始化指南
     await fs.copy(
-      path.join(templatesDir, 'ai-initialization-guide.md'),
+      path.join(templatesDir, getTemplateFile('ai-initialization-guide')),
       path.join(DEV_DIR, 'ai-initialization-guide.md')
     );
 
@@ -257,6 +292,16 @@ export async function setupWorkflow() {
     const answers = await inquirer.prompt([
       {
         type: 'list',
+        name: 'language',
+        message: '選擇文件語言 / Choose document language:',
+        choices: [
+          { name: '繁體中文 (Traditional Chinese)', value: 'zh-TW' },
+          { name: 'English', value: 'en' }
+        ],
+        default: 'zh-TW'
+      },
+      {
+        type: 'list',
         name: 'projectType',
         message: '請選擇專案類型或跳過：',
         choices,
@@ -275,8 +320,9 @@ export async function setupWorkflow() {
     if (answers.projectType === 'skip') {
       // 複製空白的 development.md 模板
       const templatesDir = path.join(__dirname, '../../templates');
+      const emptyTemplate = answers.language === 'zh-TW' ? 'empty-development.zh-TW.md' : 'empty-development.md';
       await fs.copy(
-        path.join(templatesDir, 'empty-development.md'),
+        path.join(templatesDir, emptyTemplate),
         developmentPath
       );
       console.log(chalk.green('✅ 已建立空白的 development.md 文件'));
@@ -306,7 +352,7 @@ export async function setupWorkflow() {
     console.log(`測試目錄: ${answers.testDir}`);
 
     // 複製框架特定的開發準則
-    await copyFrameworkSpecificFiles(answers.projectType);
+    await copyFrameworkSpecificFiles(answers.projectType, answers.language);
 
     // 根據專案類型提供特定建議
     if (answers.projectType === 'vue3-nuxt3') {

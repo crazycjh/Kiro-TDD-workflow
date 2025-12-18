@@ -1,112 +1,112 @@
-# AI 初始化指南
+# AI Initialization Guide
 
-這份文件是為了幫助你與 AI 助手確認專案中缺少哪些 TDD 工作流程文件。
+This document helps you confirm with your AI assistant which TDD workflow files are missing from your project.
 
-## 使用方式
+## Usage
 
-將這份文件內容複製給你的 AI 助手，讓 AI 幫你檢查專案狀態並建議需要建立的文件。
+Copy the content of this document to your AI assistant and let the AI help you check the project status and suggest files that need to be created.
 
 ---
 
-## 給 AI 助手的指示
+## Instructions for AI Assistant
 
-你好！我剛剛使用 `npx kiro-tdd-workflow init` 初始化了 TDD 工作流程。請幫我檢查以下事項：
+Hello! I just initialized the TDD workflow using `npx kiro-tdd-workflow init`. Please help me check the following items:
 
-### 1. 檢查目錄結構
+### 1. Check Directory Structure
 
-請確認我的專案中是否存在以下目錄和文件：
+Please confirm whether the following directories and files exist in my project:
 
 ```
 .kiro/
 ├── dev/
-│   ├── README.md              # 工作流程說明
-│   ├── tdd-workflow.md        # 完整流程文件
-│   ├── design-template.md     # 設計文件模板
-│   └── designs/               # 功能設計文件目錄
+│   ├── README.md              # Workflow documentation
+│   ├── tdd-workflow.md        # Complete process documentation
+│   ├── design-template.md     # Design document template
+│   └── designs/               # Feature design documents directory
 │       └── README.md
 └── steering/
-    └── development.md         # 開發準則（可能需要設定）
+    └── development.md         # Development guidelines (may need setup)
 ```
 
-### 2. 檢查開發準則文件
+### 2. Check Development Guidelines File
 
-請檢查 `.kiro/steering/development.md` 是否存在：
+Please check if `.kiro/steering/development.md` exists:
 
-- **如果不存在**：請建議我執行 `npx kiro-tdd-workflow setup` 來選擇適合的框架模板
-- **如果存在但內容不符合我的專案**：請建議我重新執行 setup 或手動調整
+- **If it doesn't exist**: Please suggest I run `npx kiro-tdd-workflow setup` to choose a suitable framework template
+- **If it exists but doesn't match my project**: Please suggest I re-run setup or manually adjust
 
-### 3. 確認專案類型
+### 3. Confirm Project Type
 
-我的專案使用的技術棧是：
+My project uses the following tech stack:
 - [ ] Vue 3 + Nuxt 3 (Shadcn Vue)
-- [ ] Vue 3 + Nuxt 3 (原生 CSS 變數)  
+- [ ] Vue 3 + Nuxt 3 (Native CSS Variables)  
 - [ ] React + Next.js (Shadcn/ui)
 - [ ] Vue 3 + Vite
-- [ ] 通用 TypeScript 專案
-- [ ] 其他：_____________
+- [ ] Generic TypeScript Project
+- [ ] Other: _____________
 
-**如果我選擇了「跳過，建立空白 development.md」：**
-請幫我檢查空白模板是否適合，並建議我需要填入哪些具體內容。
+**If I chose "Skip, create blank development.md":**
+Please help me check if the blank template is suitable and suggest what specific content I need to fill in.
 
-請根據我的技術棧建議適合的開發準則模板。
+Please suggest a suitable development guidelines template based on my tech stack.
 
-### 4. 檢查缺少的文件
+### 4. Check Missing Files
 
-請幫我確認是否需要建立以下文件：
+Please help me confirm if the following files need to be created:
 
-#### 專案配置文件
-- [ ] `vitest.config.ts` - Vitest 測試配置
-- [ ] `components.json` - Shadcn 組件配置（如果使用 Shadcn）
-- [ ] `tailwind.config.js` - Tailwind CSS 配置（如果使用）
+#### Project Configuration Files
+- [ ] `vitest.config.ts` - Vitest testing configuration
+- [ ] `components.json` - Shadcn component configuration (if using Shadcn)
+- [ ] `tailwind.config.js` - Tailwind CSS configuration (if using)
 
-#### 測試相關文件
-- [ ] `vitest.setup.ts` - 測試環境設定
-- [ ] 測試目錄結構（通常是 `__tests__` 或 `tests`）
+#### Testing Related Files
+- [ ] `vitest.setup.ts` - Test environment setup
+- [ ] Test directory structure (usually `__tests__` or `tests`)
 
-#### 開發工具配置
-- [ ] `.gitignore` 包含 `.kiro/` 相關規則
-- [ ] `tsconfig.json` 適當的 TypeScript 配置
+#### Development Tool Configuration
+- [ ] `.gitignore` includes `.kiro/` related rules
+- [ ] `tsconfig.json` appropriate TypeScript configuration
 
-### 5. 建議下一步
+### 5. Suggest Next Steps
 
-請根據檢查結果，建議我：
+Based on the check results, please suggest:
 
-1. **需要執行的指令**（如 `npx kiro-tdd-workflow setup`）
-2. **需要建立的文件**（提供具體的文件內容建議）
-3. **需要調整的配置**（如 package.json scripts）
-4. **可以開始的第一個功能開發**（建議一個簡單的範例）
+1. **Commands to execute** (such as `npx kiro-tdd-workflow setup`)
+2. **Files to create** (provide specific file content suggestions)
+3. **Configurations to adjust** (such as package.json scripts)
+4. **First feature development to start** (suggest a simple example)
 
-### 6. 驗證工作流程
+### 6. Verify Workflow
 
-最後，請幫我驗證 TDD 工作流程是否可以正常運作：
+Finally, please help me verify if the TDD workflow can work properly:
 
 ```bash
-# 建議測試指令
-「設計一個簡單的 useCounter composable」
+# Suggested test command
+"Design a simple useCounter composable"
 ```
 
-如果一切設定正確，你應該能夠：
-1. 理解我要設計的功能
-2. 建立設計文件到 `.kiro/dev/designs/`
-3. 遵循 `.kiro/steering/development.md` 中的開發準則
-4. 提供完整的 TDD 四階段流程指導
+If everything is set up correctly, you should be able to:
+1. Understand the feature I want to design
+2. Create design documents in `.kiro/dev/designs/`
+3. Follow the development guidelines in `.kiro/steering/development.md`
+4. Provide complete TDD four-stage process guidance
 
 ---
 
-## 常見問題
+## Frequently Asked Questions
 
-### Q: 如果 AI 說找不到某些文件怎麼辦？
-A: 執行 `npx kiro-tdd-workflow setup` 來選擇適合的框架模板，或手動建立缺少的文件。
+### Q: What if AI says it can't find certain files?
+A: Run `npx kiro-tdd-workflow setup` to choose a suitable framework template, or manually create the missing files.
 
-### Q: 如何更換框架模板？
-A: 重新執行 `npx kiro-tdd-workflow setup` 並選擇新的專案類型。
+### Q: How to change framework template?
+A: Re-run `npx kiro-tdd-workflow setup` and select a new project type.
 
-### Q: 如何自定義開發準則？
-A: 直接編輯 `.kiro/steering/development.md` 文件，加入你的專案特定規則。
+### Q: How to customize development guidelines?
+A: Directly edit the `.kiro/steering/development.md` file and add your project-specific rules.
 
-### Q: 如何開始第一個功能開發？
-A: 在 AI 助手中輸入：「設計 [功能名稱]」，例如「設計 useCounter composable」。
+### Q: How to start the first feature development?
+A: Input in your AI assistant: "Design [feature name]", for example "Design useCounter composable".
 
 ---
 
-**準備好了嗎？將上面的內容複製給你的 AI 助手，開始你的 TDD 開發之旅！** 🚀
+**Ready? Copy the above content to your AI assistant and start your TDD development journey!** 🚀

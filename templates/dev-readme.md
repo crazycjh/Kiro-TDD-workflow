@@ -1,225 +1,225 @@
-# 開發工作流程文件
+# Development Workflow Documentation
 
-此目錄包含 TDD (Test-Driven Development) 開發流程的相關文件和工具。
+This directory contains documents and tools related to the TDD (Test-Driven Development) process.
 
-## 目錄結構
+## Directory Structure
 
 ```
 .kiro/dev/
-├── README.md                    # 本文件
-├── tdd-workflow.md              # TDD 完整工作流程
-├── design-template.md           # 設計文件模板
-└── designs/                     # 功能設計文件目錄
+├── README.md                    # This document
+├── tdd-workflow.md              # Complete TDD workflow
+├── design-template.md           # Design document template
+└── designs/                     # Feature design documents directory
     ├── README.md
-    └── [feature-name].md        # 各功能的設計文件
+    └── [feature-name].md        # Design documents for each feature
 ```
 
-## 快速開始
+## Quick Start
 
-### TDD 開發流程
+### TDD Development Process
 
-所有新功能開發都遵循以下四個階段：
+All new feature development follows these four stages:
 
-#### 階段 0: 設計規劃 📝
+#### Stage 0: Design Planning 📝
 ```
-使用者：「設計 [功能名稱]」
+User: "Design [feature name]"
 ```
-- 產生功能設計文件
-- 遵循 `development.md` 的所有規範
-- 設計文件作為後續開發的規格書
+- Generate feature design document
+- Follow all guidelines in `development.md`
+- Design document serves as specification for subsequent development
 
-#### 階段 1: 撰寫測試 🧪
+#### Stage 1: Write Tests 🧪
 ```
-使用者：「撰寫測試」
+User: "Write tests"
 ```
-- 根據設計文件撰寫 unit test
-- 測試應該失敗（功能未實作）
-- 使用 Vitest 測試框架
+- Write unit tests based on design document
+- Tests should fail (feature not implemented)
+- Use Vitest testing framework
 
-#### 階段 2: 實作功能 ⚙️
+#### Stage 2: Implement Feature ⚙️
 ```
-使用者：「實作功能」
+User: "Implement feature"
 ```
-- 根據設計文件實作功能
-- 讓測試通過
-- 遵循所有開發準則
+- Implement feature based on design document
+- Make tests pass
+- Follow all development guidelines
 
-#### 階段 3: 執行測試 ✅
+#### Stage 3: Run Tests ✅
 ```
-使用者：「執行測試」
+User: "Run tests"
 ```
-- 執行測試確認通過
-- 必要時重構優化
-- 功能開發完成
+- Execute tests to confirm they pass
+- Refactor and optimize if necessary
+- Feature development complete
 
-## 核心文件說明
+## Core Document Descriptions
 
 ### tdd-workflow.md
-完整的 TDD 工作流程說明文件，包含：
-- 四個階段的詳細說明
-- 每個階段的執行方式和完成條件
-- 開發檢查清單
-- 使用範例
-- 快速指令參考
+Complete TDD workflow documentation including:
+- Detailed description of four stages
+- Execution methods and completion conditions for each stage
+- Development checklist
+- Usage examples
+- Quick command reference
 
 ### design-template.md
-功能設計文件的標準模板，包含：
-- 功能概述
-- 技術設計
-- 類型定義
-- UI/UX 設計
-- 國際化規劃
-- 測試案例規劃
-- 開發準則檢查
-- 實作步驟
+Standard template for feature design documents including:
+- Feature overview
+- Technical design
+- Type definitions
+- UI/UX design
+- Internationalization planning
+- Test case planning
+- Development guidelines check
+- Implementation steps
 
 ### designs/
-存放所有功能的設計文件：
-- 每個功能一個設計文件
-- 使用 kebab-case 命名
-- 基於 design-template.md 建立
+Stores all feature design documents:
+- One design document per feature
+- Use kebab-case naming
+- Based on design-template.md
 
-## 開發準則
+## Development Guidelines
 
-所有設計和實作都必須遵循 `.kiro/steering/development.md` 的規範：
+All design and implementation must follow the specifications in `.kiro/steering/development.md`:
 
-### 核心原則
-- **DRY 原則** - 避免重複程式碼
-- **KISS 原則** - 保持簡單直觀
+### Core Principles
+- **DRY Principle** - Avoid duplicate code
+- **KISS Principle** - Keep simple and intuitive
 
-### 技術規範
-- TypeScript 嚴格模式
-- Vue 3 組合式 API
-- 原生 CSS + CSS 變數
-- Shadcn Vue 組件優先
-- 完整的國際化支援
+### Technical Specifications
+- TypeScript strict mode
+- Vue 3 Composition API
+- Native CSS + CSS variables
+- Shadcn Vue components priority
+- Complete internationalization support
 
-### 程式碼品質
-- 函數長度 < 50 行
-- 巢狀深度 < 3 層
-- 組件 props < 10 個
-- 職責單一，易於測試
+### Code Quality
+- Function length < 50 lines
+- Nesting depth < 3 levels
+- Component props < 10
+- Single responsibility, easy to test
 
-## 測試框架
+## Testing Framework
 
 ### Vitest
-專案使用 Vitest 作為測試框架：
+Project uses Vitest as testing framework:
 
 ```bash
-# 執行所有測試
+# Run all tests
 npm run test
 
-# 執行特定測試
+# Run specific test
 npx vitest run [test-file-path]
 
-# 執行測試並顯示覆蓋率
+# Run tests with coverage
 npx vitest run --coverage
 ```
 
-### 測試檔案位置
+### Test File Locations
 - Composables: `composables/__tests__/[name].test.ts`
 - Stores: `stores/__tests__/[name].test.ts`
 - Components: `components/[Category]/__tests__/[Name].test.ts`
 - Utils: `utils/__tests__/[name].test.ts`
 
-## 使用範例
+## Usage Examples
 
-### 範例 1: 開發新的 Composable
-
-```
-# 階段 0: 設計
-使用者：「設計一個 useNotification composable」
-→ 建立 designs/use-notification.md
-
-# 階段 1: 測試
-使用者：「撰寫測試」
-→ 建立 composables/__tests__/useNotification.test.ts
-
-# 階段 2: 實作
-使用者：「實作功能」
-→ 建立 composables/useNotification.ts
-
-# 階段 3: 驗證
-使用者：「執行測試」
-→ 執行測試並確認通過
-```
-
-### 範例 2: 開發新的 UI 組件
+### Example 1: Develop New Composable
 
 ```
-# 階段 0: 設計
-使用者：「設計一個 StatusBadge 組件」
-→ 建立 designs/status-badge-component.md
+# Stage 0: Design
+User: "Design a useNotification composable"
+→ Create designs/use-notification.md
 
-# 階段 1: 測試
-使用者：「撰寫測試」
-→ 建立 components/UI/__tests__/StatusBadge.test.ts
+# Stage 1: Test
+User: "Write tests"
+→ Create composables/__tests__/useNotification.test.ts
 
-# 階段 2: 實作
-使用者：「實作功能」
-→ 安裝 Shadcn Badge 組件
-→ 建立 components/UI/StatusBadge.vue
+# Stage 2: Implementation
+User: "Implement feature"
+→ Create composables/useNotification.ts
 
-# 階段 3: 驗證
-使用者：「執行測試」
-→ 執行測試並確認通過
+# Stage 3: Verification
+User: "Run tests"
+→ Execute tests and confirm they pass
 ```
 
-## 重要提醒
+### Example 2: Develop New UI Component
 
-### 必須遵守
-- ✅ 按照順序執行四個階段
-- ✅ 設計文件必須完整且符合規範
-- ✅ 每個階段都需要使用者明確指示
-- ✅ 所有程式碼遵循 development.md
+```
+# Stage 0: Design
+User: "Design a StatusBadge component"
+→ Create designs/status-badge-component.md
 
-### 禁止事項
-- ❌ 跳過設計階段直接寫測試
-- ❌ 在測試前就開始實作
-- ❌ AI 自動進入下一階段
-- ❌ 違反開發準則
+# Stage 1: Test
+User: "Write tests"
+→ Create components/UI/__tests__/StatusBadge.test.ts
 
-### 優勢
-- 📝 設計文件作為規格書和文檔
-- 🧪 測試先行確保程式碼品質
-- ⚙️ 實作有明確目標和依據
-- ✅ 測試驗證確保功能正確
+# Stage 2: Implementation
+User: "Implement feature"
+→ Install Shadcn Badge component
+→ Create components/UI/StatusBadge.vue
 
-## 快速指令
+# Stage 3: Verification
+User: "Run tests"
+→ Execute tests and confirm they pass
+```
+
+## Important Reminders
+
+### Must Follow
+- ✅ Execute four stages in order
+- ✅ Design document must be complete and compliant
+- ✅ Each stage requires explicit user instruction
+- ✅ All code follows development.md
+
+### Prohibited
+- ❌ Skip design stage and write tests directly
+- ❌ Start implementation before testing
+- ❌ AI automatically enters next stage
+- ❌ Violate development guidelines
+
+### Advantages
+- 📝 Design document serves as specification and documentation
+- 🧪 Test-first ensures code quality
+- ⚙️ Implementation has clear goals and basis
+- ✅ Test verification ensures feature correctness
+
+## Quick Commands
 
 ```bash
-# 階段 0
-「設計 [功能名稱]」
-「開始設計階段」
+# Stage 0
+"Design [feature name]"
+"Start design stage"
 
-# 階段 1
-「撰寫測試」
-「開始階段 1」
+# Stage 1
+"Write tests"
+"Start stage 1"
 
-# 階段 2
-「實作功能」
-「開始階段 2」
+# Stage 2
+"Implement feature"
+"Start stage 2"
 
-# 階段 3
-「執行測試」
-「開始階段 3」
+# Stage 3
+"Run tests"
+"Start stage 3"
 
-# 其他
-「調整設計」
-「重構程式碼」
-「查看設計文件」
+# Others
+"Adjust design"
+"Refactor code"
+"View design document"
 ```
 
-## 相關文件
+## Related Documents
 
-- `.kiro/steering/development.md` - 開發準則與最佳實踐
-- `.kiro/steering/structure.md` - 專案結構與組織
-- `.kiro/steering/tech.md` - 技術棧與開發環境
-- `.kiro/steering/product.md` - 產品概述
+- `.kiro/steering/development.md` - Development guidelines & best practices
+- `.kiro/steering/structure.md` - Project structure & organization
+- `.kiro/steering/tech.md` - Tech stack & development environment
+- `.kiro/steering/product.md` - Product overview
 
-## 支援
+## Support
 
-如有任何問題或建議，請參考：
-1. `tdd-workflow.md` - 完整流程說明
-2. `design-template.md` - 設計文件模板
-3. `development.md` - 開發準則
+For any questions or suggestions, please refer to:
+1. `tdd-workflow.md` - Complete process documentation
+2. `design-template.md` - Design document template
+3. `development.md` - Development guidelines
