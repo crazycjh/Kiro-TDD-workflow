@@ -297,8 +297,10 @@ npm test
 
 MIT License - 詳見 [LICENSE](LICENSE) 文件。
 
-## 相關文件
+## 相關連結
 
+- [GitHub Repository](https://github.com/crazycjh/Kiro-TDD-workflow)
+- [Issues](https://github.com/crazycjh/Kiro-TDD-workflow/issues)
 - [更新日誌](CHANGELOG.md)
 - [發布說明](PUBLISH.md)
 
@@ -309,7 +311,7 @@ MIT License - 詳見 [LICENSE](LICENSE) 文件。
 1. 查看 `.kiro/dev/tdd-workflow.md` 完整流程說明
 2. 參考 `.kiro/dev/design-template.md` 設計模板
 3. 閱讀 `.kiro/steering/development.md` 開發準則
-4. 查看專案文件和範例
+4. 提交 [GitHub Issue](https://github.com/crazycjh/Kiro-TDD-workflow/issues)
 
 ---
 

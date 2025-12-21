@@ -92,11 +92,36 @@ export async function initProject(force: boolean = false) {
     
     // 檢查是否已存在 .kiro 目錄
     if (await fs.pathExists(KIRO_DIR) && !force) {
+      console.log(chalk.yellow('🔍 檢測到已存在 .kiro 目錄'));
+      
+      // 檢查是否有用戶檔案（非模板檔案）
+      const userFiles = [];
+      if (await fs.pathExists(path.join(KIRO_DIR, 'specs'))) {
+        userFiles.push('specs/');
+      }
+      
+      // 檢查 designs 目錄是否有用戶建立的設計檔案
+      const designsPath = path.join(DESIGNS_DIR);
+      if (await fs.pathExists(designsPath)) {
+        const designFiles = await fs.readdir(designsPath);
+        const userDesignFiles = designFiles.filter(file => file !== 'README.md');
+        if (userDesignFiles.length > 0) {
+          userFiles.push(`designs/ (${userDesignFiles.length} 個設計檔案)`);
+        }
+      }
+      
+      if (userFiles.length > 0) {
+        console.log(chalk.cyan('📁 發現以下用戶檔案將會保留：'));
+        userFiles.forEach(file => console.log(`   • ${file}`));
+      }
+      
       const { overwrite } = await inquirer.prompt([
         {
           type: 'confirm',
           name: 'overwrite',
-          message: '檢測到已存在 .kiro 目錄，是否要覆蓋？',
+          message: userFiles.length > 0 
+            ? '是否要更新 .kiro/ 內的模板檔案？（其他檔案不受影響）'
+            : '是否要在 .kiro/ 目錄內初始化模板檔案？',
           default: false
         }
       ]);
@@ -161,11 +186,16 @@ export async function initProject(force: boolean = false) {
 
     // 開發準則將在 setup 階段根據框架類型複製
 
-    // 創建 designs README
-    await fs.copy(
-      path.join(templatesDir, getTemplateFile('designs-readme')),
-      path.join(DESIGNS_DIR, 'README.md')
-    );
+    // 創建 designs README（只有在不存在時才創建，避免覆蓋用戶修改）
+    const designsReadmePath = path.join(DESIGNS_DIR, 'README.md');
+    if (!await fs.pathExists(designsReadmePath)) {
+      await fs.copy(
+        path.join(templatesDir, getTemplateFile('designs-readme')),
+        designsReadmePath
+      );
+    } else {
+      console.log(chalk.yellow('ℹ️  保留現有的 designs/README.md'));
+    }
 
     // 複製 AI 初始化指南
     await fs.copy(
@@ -174,7 +204,7 @@ export async function initProject(force: boolean = false) {
     );
 
     console.log(chalk.green('✅ TDD 工作流程初始化完成！'));
-    console.log(chalk.cyan(`\n📁 已在 ${finalDir} 創建以下目錄結構：`));
+    console.log(chalk.cyan(`\n📁 已在 ${finalDir} 更新目錄結構：`));
     console.log(`${KIRO_DIR}/`);
     console.log(`├── dev/`);
     console.log(`│   ├── README.md`);
@@ -185,6 +215,10 @@ export async function initProject(force: boolean = false) {
     console.log(`│       └── README.md`);
     console.log(`└── steering/`);
     console.log(`    └── development.md`);
+    
+    console.log(chalk.green('\n🛡️  安全保護：'));
+    console.log('• 不會影響其他檔案和資料夾');
+    console.log('• 只在 .kiro/ 目錄內更新模板檔案');
 
     console.log(chalk.blue('\n🎯 下一步：'));
     console.log('1. 閱讀 .kiro/dev/README.md 了解工作流程');
